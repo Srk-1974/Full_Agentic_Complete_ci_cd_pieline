@@ -91,11 +91,21 @@ function App() {
             <p>The Agentic CI/CD Engine is live and listening.</p>
             <p>Push a commit to any monitored GitHub repository to trigger the AI agents.</p>
             <br/>
-            <div style={{background: 'rgba(56,189,248,0.08)', border: '1px solid rgba(56,189,248,0.2)', borderRadius: '8px', padding: '20px', textAlign: 'left', maxWidth: '520px', margin: '0 auto'}}>
-              <p style={{color: 'var(--accent)', fontWeight: '600', marginBottom: '8px'}}>📋 Quick Test Options</p>
-              <p>1. Open any GitHub repo → Settings → Webhooks</p>
-              <p>2. Set Payload URL: <code style={{color:'var(--accent)'}}>https://agentic-ci-cd.onrender.com/webhook</code></p>
-              <p>3. Push any commit. Watch this dashboard light up!</p>
+            <div style={{background: 'rgba(56,189,248,0.08)', border: '1px solid rgba(56,189,248,0.2)', borderRadius: '8px', padding: '24px', textAlign: 'left', maxWidth: '580px', margin: '0 auto'}}>
+              <p style={{color: 'var(--accent)', fontWeight: '600', marginBottom: '14px', fontSize: '1rem'}}>📋 Quick Test Steps</p>
+              <p style={{marginBottom:'8px'}}>1️⃣ &nbsp;Go to <b>any GitHub repository</b> you own.</p>
+              <p style={{marginBottom:'8px'}}>2️⃣ &nbsp;Click <b>Settings</b> (top menu) → then <b>Webhooks</b> (left sidebar).</p>
+              <p style={{marginBottom:'8px'}}>3️⃣ &nbsp;Click the green <b>"Add webhook"</b> button.</p>
+              <p style={{marginBottom:'4px'}}>4️⃣ &nbsp;Fill in the form:</p>
+              <ul style={{marginLeft:'20px', marginBottom:'8px', lineHeight:'1.9'}}>
+                <li><b>Payload URL:</b> <code style={{color:'var(--accent)', wordBreak:'break-all'}}>https://agentic-ci-cd.onrender.com/webhook</code></li>
+                <li><b>Content type:</b> Select <code style={{color:'var(--accent)'}}>application/json</code></li>
+                <li><b>Secret:</b> Leave empty</li>
+                <li><b>Events:</b> Choose <code style={{color:'var(--accent)'}}>Just the push event</code></li>
+              </ul>
+              <p style={{marginBottom:'8px'}}>5️⃣ &nbsp;Click <b>"Add webhook"</b> to save.</p>
+              <p style={{marginBottom:'8px'}}>6️⃣ &nbsp;Edit any file in that GitHub repo (e.g. README.md) and click <b>"Commit changes"</b>.</p>
+              <p style={{color:'var(--success)', fontWeight:'600'}}>7️⃣ &nbsp;🎉 Watch this dashboard light up with live AI agent events!</p>
             </div>
           </div>
         ) : (
