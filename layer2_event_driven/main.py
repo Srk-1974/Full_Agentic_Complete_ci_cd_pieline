@@ -11,7 +11,26 @@ load_dotenv()
 from event_bus import bus
 from agents import build_agent, test_agent, brain_agent
 
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
+import os
+
 app = FastAPI(title="Event-Driven Agentic CI/CD Layer 2")
+
+# Allow the React frontend on ANY port to talk to this backend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/stream")
+async def event_stream():
+    """Streams live events to the React Dashboard."""
+    return StreamingResponse(bus.event_generator(), media_type="text/event-stream")
 
 @app.on_event("startup")
 async def startup_event():
@@ -22,7 +41,11 @@ async def startup_event():
     
     # Start the event bus listening loop in the background
     asyncio.create_task(bus.start_listening())
-    print("\n🚀 Event Bus and Specialized Agents are live!")
+    print("[Server] Started Event Bus Listener")
+
+# Mount the compiled React Dashboard on the root path
+dist_path = os.path.join(os.path.dirname(__file__), "..", "dashboard", "dist")
+app.mount("/", StaticFiles(directory=dist_path, html=True), name="dashboard")
 
 @app.post("/webhook")
 async def github_webhook(request: Request):
