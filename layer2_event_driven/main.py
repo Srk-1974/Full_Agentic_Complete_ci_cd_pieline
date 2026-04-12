@@ -43,9 +43,7 @@ async def startup_event():
     asyncio.create_task(bus.start_listening())
     print("[Server] Started Event Bus Listener")
 
-# Mount the compiled React Dashboard on the root path
-dist_path = os.path.join(os.path.dirname(__file__), "..", "dashboard", "dist")
-app.mount("/", StaticFiles(directory=dist_path, html=True), name="dashboard")
+
 
 @app.post("/webhook")
 async def github_webhook(request: Request):
@@ -78,6 +76,10 @@ def root_endpoint():
         "message": "🧠 Agentic CI/CD Pipeline is Live!",
         "instructions": "This is a backend server. To trigger the pipeline, double-click the 2_trigger_simulation.bat file!"
     }
+
+# Mount the compiled React Dashboard on the root path ALWAYS AT THE BOTTOM
+dist_path = os.path.join(os.path.dirname(__file__), "..", "dashboard", "dist")
+app.mount("/", StaticFiles(directory=dist_path, html=True), name="dashboard")
 
 if __name__ == "__main__":
     import uvicorn
