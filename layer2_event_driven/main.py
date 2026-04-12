@@ -54,18 +54,26 @@ async def github_webhook(request: Request):
         if action in ["opened", "synchronize"]:
             repo_name = payload["repository"]["full_name"]
             pr_number = payload["pull_request"]["number"]
-            # To get SHA, we look at the pull request head
             commit_sha = payload["pull_request"]["head"]["sha"]
-            
-            # The Source Agent acts here by throwing the event on the Bus
-            print(f"\n[Source Agent] 📥 Webhook received! Publishing COMMIT_RECEIVED event...")
             await bus.publish("COMMIT_RECEIVED", {
                 "repo_name": repo_name,
                 "pr_number": pr_number,
                 "commit_sha": commit_sha
             })
-            return {"status": "event_published", "event": "COMMIT_RECEIVED"}
+            return {"status": "event_published", "event": "COMMIT_RECEIVED (PR)"}
             
+    # Handle direct pushes to the repository (like editing README in GitHub UI directly)
+    if "commits" in payload and len(payload["commits"]) > 0:
+        repo_name = payload.get("repository", {}).get("full_name", "Unknown-Repo")
+        commit_sha = payload["commits"][-1].get("id", "Manual-Commit")
+        
+        await bus.publish("COMMIT_RECEIVED", {
+            "repo_name": repo_name,
+            "pr_number": "Direct Push (No PR)",
+            "commit_sha": commit_sha[:8]
+        })
+        return {"status": "event_published", "event": "COMMIT_RECEIVED (PUSH)"}
+
     return {"status": "ignored"}
 
 
