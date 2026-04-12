@@ -83,10 +83,20 @@ function App() {
 
       <main className="pipeline-view">
         {events.length === 0 ? (
-          <div style={{textAlign: 'center', color: 'var(--text-dim)', marginTop: '50px'}}>
-            Waiting for GitHub events in the pipeline...
-            <br/><br/>
-            <i>Run <b>2_trigger_simulation.bat</b> in a new terminal to start the visual pipeline flow!</i>
+          <div style={{textAlign: 'center', color: 'var(--text-dim)', marginTop: '80px', lineHeight: '2'}}>
+            <div style={{fontSize: '3rem', marginBottom: '20px'}}>🤖</div>
+            <div style={{fontSize: '1.3rem', fontWeight: '600', color: 'var(--text-main)', marginBottom: '10px'}}>
+              Awaiting Pipeline Events...
+            </div>
+            <p>The Agentic CI/CD Engine is live and listening.</p>
+            <p>Push a commit to any monitored GitHub repository to trigger the AI agents.</p>
+            <br/>
+            <div style={{background: 'rgba(56,189,248,0.08)', border: '1px solid rgba(56,189,248,0.2)', borderRadius: '8px', padding: '20px', textAlign: 'left', maxWidth: '520px', margin: '0 auto'}}>
+              <p style={{color: 'var(--accent)', fontWeight: '600', marginBottom: '8px'}}>📋 Quick Test Options</p>
+              <p>1. Open any GitHub repo → Settings → Webhooks</p>
+              <p>2. Set Payload URL: <code style={{color:'var(--accent)'}}>https://agentic-ci-cd.onrender.com/webhook</code></p>
+              <p>3. Push any commit. Watch this dashboard light up!</p>
+            </div>
           </div>
         ) : (
           events.map((ev) => (
