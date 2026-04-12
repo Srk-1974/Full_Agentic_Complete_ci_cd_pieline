@@ -64,18 +64,10 @@ async def github_webhook(request: Request):
                 "pr_number": pr_number,
                 "commit_sha": commit_sha
             })
-            
             return {"status": "event_published", "event": "COMMIT_RECEIVED"}
             
     return {"status": "ignored"}
 
-@app.get("/")
-def root_endpoint():
-    return {
-        "status": "online",
-        "message": "🧠 Agentic CI/CD Pipeline is Live!",
-        "instructions": "This is a backend server. To trigger the pipeline, double-click the 2_trigger_simulation.bat file!"
-    }
 
 # Mount the compiled React Dashboard on the root path ALWAYS AT THE BOTTOM
 dist_path = os.path.join(os.path.dirname(__file__), "..", "dashboard", "dist")
