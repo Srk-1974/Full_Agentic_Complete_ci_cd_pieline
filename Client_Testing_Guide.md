@@ -44,4 +44,19 @@ As the pipeline runs, observe the sequential asynchronous events:
 * **TEST_FAIL** 🔴 : The Test Agent located a severe logical bug/exception in the codebase.
 * **ERROR_DIAGNOSIS** 🧠 : The core LLM AI (Grok) interprets the raw failure data, diagnoses the root cause, and streams a human-readable fix to the UI.
 
+---
+
+## Phase 4: Testing With Your Own Private Repository (Multi-Tenant)
+
+This CI/CD platform operates as a multi-tenant, "open mailbox" architecture. **The Dashboard does not select a GitHub link; it acts as a passive receiver system completely in reverse.** 
+
+If you want to test the Agentic Pipeline against your own private organization's repositories, no code changes are required!
+
+### How to test your own code:
+1. Go to your personal/private GitHub Repository.
+2. Navigate to **Settings -> Webhooks** and click **Add Webhook**.
+3. Paste the pipeline's listening URL: `https://agentic-ci-cd.onrender.com/webhook`
+4. Set Content type to `application/json` and save.
+5. When you edit or push code to your private repository, your GitHub securely fires the payload into the pipeline. Look at the Mission Control Dashboard: The AI Agents will dynamically parse the payload, extract *your* repository name, and evaluate the specific pull request instantly!
+
 *System Architecture: React UI (Vite) / Python FastAPI / LiteLLM Orchestration / Event-Driven Asyncio PubSub Middleware*
