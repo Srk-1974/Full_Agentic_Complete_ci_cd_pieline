@@ -1,0 +1,8 @@
+{
+  "image_tag": "unknown:latest",
+  "repo_name": "Srk-1974/Agentic_ci_cd",
+  "commit_sha": "31b93b03",
+  "deployed_at": "2026-04-19T20:10:32.949567Z",
+  "deploy_count": 7,
+  "rollback_count": 0
+}

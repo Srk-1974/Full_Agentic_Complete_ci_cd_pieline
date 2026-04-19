@@ -15,7 +15,7 @@ class EventBus:
         print(f"[EventBus] Subscribed {callback.__name__} to '{event_type}'")
 
     async def publish(self, event_type: str, payload: dict):
-        print(f"[EventBus] 📢 Publishing event: '{event_type}'")
+        print(f"[EventBus] Publishing event: '{event_type}'")
         await self.queue.put((event_type, payload))
         
         # Broadcast immediately to any connected Web Dashboards!
@@ -36,7 +36,7 @@ class EventBus:
 
     async def start_listening(self):
         """Worker loop to process backend agent events."""
-        print("[EventBus] 🚦 Started routing events...")
+        print("[EventBus] Started routing events...")
         while True:
             event_type, payload = await self.queue.get()
             if event_type in self.subscribers:

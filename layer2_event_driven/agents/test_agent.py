@@ -7,17 +7,17 @@ async def handle_build_success(payload: dict):
     pr_number = payload.get("pr_number")
     commit_sha = payload.get("commit_sha")
     
-    print(f"\n[Test Agent] 🧪 Running test suite for PR #{pr_number}...")
+    print(f"\n[Test Agent] [TEST] Running test suite for PR #{pr_number}...")
     
     # Simulate testing time (e.g., running pytest)
     await asyncio.sleep(4) 
     
     # Let's force a 50/50 failure rate so you can see the Brain Agent in action
     if random.random() > 0.5:
-        print(f"[Test Agent] ✅ All Tests Passed for {commit_sha}!")
+        print(f"[Test Agent] [OK] All Tests Passed for {commit_sha}!")
         await bus.publish("TEST_SUCCESS", payload)
     else:
-        print(f"[Test Agent] ❌ Tests Failed for {commit_sha}!")
+        print(f"[Test Agent] [X] Tests Failed for {commit_sha}!")
         error_log = """
 Traceback (most recent call last):
   File "tests/test_math.py", line 42, in test_addition
